@@ -19,7 +19,6 @@ mkdir -p /usr/share/cerofetch
 cp -r "$DIR/logo" /usr/share/cerofetch/
 
 cd "$DIR"
-go build -o cerofetch .
 install -m 755 cerofetch /usr/bin/cerofetch
 rm -rf "$DIR"
 
