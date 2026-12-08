@@ -13,6 +13,7 @@ import (
 )
 
 type SystemInfo struct {
+	Init     string
 	Packages string
 	Locale   string
 	Disk     string
@@ -31,6 +32,7 @@ type SystemInfo struct {
 
 func main() {
 	info := SystemInfo{
+		Init:     sys.InitCheck(),
 		Packages: sys.Package(),
 		Disk:     hardware.Disk(),
 		Distro:   logocheck.Distro,
@@ -93,6 +95,7 @@ func main() {
 		"DESKTOP: " + info.Desc,
 		"LOCALE: " + info.Locale,
 		"SHELL: " + info.Shell,
+		"INIT: " + info.Init,
 		"---------------",
 		"CPU: " + info.CPU,
 		"GPU: " + info.GPU,
